@@ -22,8 +22,8 @@ U32 crc32_ieee802_3_update(const U8* data, FwSizeType length, U32 crc);
 
 //! Define the size of a hash digest in bytes for this
 //! implementation. This is required.
-#ifndef HASH_DIGEST_LENGTH
-#define HASH_DIGEST_LENGTH (4)
+#ifndef FPRIME_HASH_DIGEST_LENGTH
+#define FPRIME_HASH_DIGEST_LENGTH (4)
 #endif
 
 //! Define the string to be used as a filename

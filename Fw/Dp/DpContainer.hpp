@@ -58,11 +58,11 @@ class DpContainer {
     //! The header hash offset
     static constexpr FwSizeType HEADER_HASH_OFFSET = Header::SIZE;
     //! The data offset
-    static constexpr FwSizeType DATA_OFFSET = HEADER_HASH_OFFSET + HASH_DIGEST_LENGTH;
+    static constexpr FwSizeType DATA_OFFSET = HEADER_HASH_OFFSET + FPRIME_HASH_DIGEST_LENGTH;
     //! The minimum packet size
     //! Reserve space for the header, the header hash, and the data hash
     //! This is also the number of non-data bytes in the packet
-    static constexpr FwSizeType MIN_PACKET_SIZE = Header::SIZE + 2 * HASH_DIGEST_LENGTH;
+    static constexpr FwSizeType MIN_PACKET_SIZE = Header::SIZE + 2 * FPRIME_HASH_DIGEST_LENGTH;
 
   public:
     // ----------------------------------------------------------------------
@@ -214,7 +214,7 @@ class DpContainer {
     //! Get the data hash offset
     FwSizeType getDataHashOffset() const {
         // Data hash goes after the header, the header hash, and the data
-        return Header::SIZE + HASH_DIGEST_LENGTH + this->m_dataSize;
+        return Header::SIZE + FPRIME_HASH_DIGEST_LENGTH + this->m_dataSize;
     }
 
     //! Get the stored data hash
@@ -245,7 +245,7 @@ class DpContainer {
     //! Get the packet size for a given data size
     static constexpr FwSizeType getPacketSizeForDataSize(FwSizeType dataSize  //!< The data size
     ) {
-        return Header::SIZE + dataSize + 2 * HASH_DIGEST_LENGTH;
+        return Header::SIZE + dataSize + 2 * FPRIME_HASH_DIGEST_LENGTH;
     }
 
   private:

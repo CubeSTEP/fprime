@@ -102,7 +102,7 @@ struct DpContainerHeader {
         Utils::HashBuffer computedHashBuffer;
         U8* const buffAddr = buffer.getData();
         Utils::Hash::hash(buffAddr, DpContainer::Header::SIZE, computedHashBuffer);
-        Utils::HashBuffer storedHashBuffer(&buffAddr[DpContainer::HEADER_HASH_OFFSET], HASH_DIGEST_LENGTH);
+        Utils::HashBuffer storedHashBuffer(&buffAddr[DpContainer::HEADER_HASH_OFFSET], FPRIME_HASH_DIGEST_LENGTH);
         DP_CONTAINER_HEADER_ASSERT_EQ(computedHashBuffer, storedHashBuffer);
     }
 
@@ -118,7 +118,7 @@ struct DpContainerHeader {
         DpContainer container(this->m_id, buffer);
         container.setDataSize(this->m_dataSize);
         const FwSizeType dataHashOffset = container.getDataHashOffset();
-        Utils::HashBuffer storedHashBuffer(&buffAddrBase[dataHashOffset], HASH_DIGEST_LENGTH);
+        Utils::HashBuffer storedHashBuffer(&buffAddrBase[dataHashOffset], FPRIME_HASH_DIGEST_LENGTH);
         DP_CONTAINER_HEADER_ASSERT_EQ(computedHashBuffer, storedHashBuffer);
     }
 

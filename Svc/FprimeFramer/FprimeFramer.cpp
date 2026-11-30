@@ -65,7 +65,7 @@ void FprimeFramer ::dataIn_handler(FwIndexType portNum, Fw::Buffer& data, const 
 
     // Serialize the trailer (with CRC computation)
     Utils::HashBuffer hashBuffer;
-    Utils::Hash::hash(frameBuffer.getData(), frameSize - HASH_DIGEST_LENGTH, hashBuffer);
+    Utils::Hash::hash(frameBuffer.getData(), frameSize - FPRIME_HASH_DIGEST_LENGTH, hashBuffer);
     trailer.set_crcField(hashBuffer.asBigEndianU32());
     status = frameSerializer.serializeFrom(trailer);
     FW_ASSERT(status == Fw::FW_SERIALIZE_OK, status);

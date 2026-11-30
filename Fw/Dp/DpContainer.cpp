@@ -160,11 +160,11 @@ void DpContainer::shrinkBufferSize() {
 
 Utils::HashBuffer DpContainer::getHeaderHash() const {
     const FwSizeType bufferSize = this->m_buffer.getSize();
-    const FwSizeType minBufferSize = HEADER_HASH_OFFSET + HASH_DIGEST_LENGTH;
+    const FwSizeType minBufferSize = HEADER_HASH_OFFSET + FPRIME_HASH_DIGEST_LENGTH;
     FW_ASSERT(bufferSize >= minBufferSize, static_cast<FwAssertArgType>(bufferSize),
               static_cast<FwAssertArgType>(minBufferSize));
     const U8* const buffAddr = this->m_buffer.getData();
-    return Utils::HashBuffer(&buffAddr[HEADER_HASH_OFFSET], HASH_DIGEST_LENGTH);
+    return Utils::HashBuffer(&buffAddr[HEADER_HASH_OFFSET], FPRIME_HASH_DIGEST_LENGTH);
 }
 
 Utils::HashBuffer DpContainer::computeHeaderHash() const {
@@ -179,11 +179,11 @@ Utils::HashBuffer DpContainer::computeHeaderHash() const {
 
 void DpContainer::setHeaderHash(const Utils::HashBuffer& hash) {
     const FwSizeType bufferSize = this->m_buffer.getSize();
-    const FwSizeType minBufferSize = HEADER_HASH_OFFSET + HASH_DIGEST_LENGTH;
+    const FwSizeType minBufferSize = HEADER_HASH_OFFSET + FPRIME_HASH_DIGEST_LENGTH;
     FW_ASSERT(bufferSize >= minBufferSize, static_cast<FwAssertArgType>(bufferSize),
               static_cast<FwAssertArgType>(minBufferSize));
     U8* const buffAddr = this->m_buffer.getData();
-    (void)::memcpy(&buffAddr[HEADER_HASH_OFFSET], hash.getBuffAddr(), HASH_DIGEST_LENGTH);
+    (void)::memcpy(&buffAddr[HEADER_HASH_OFFSET], hash.getBuffAddr(), FPRIME_HASH_DIGEST_LENGTH);
 }
 
 void DpContainer::updateHeaderHash() {
@@ -200,11 +200,11 @@ Utils::HashBuffer DpContainer::getDataHash() const {
     const U8* const buffAddr = this->m_buffer.getData();
     const FwSizeType dataHashOffset = this->getDataHashOffset();
     const FwSizeType bufferSize = this->m_buffer.getSize();
-    FW_ASSERT(dataHashOffset + HASH_DIGEST_LENGTH <= bufferSize,
-              static_cast<FwAssertArgType>(dataHashOffset + HASH_DIGEST_LENGTH),
+    FW_ASSERT(dataHashOffset + FPRIME_HASH_DIGEST_LENGTH <= bufferSize,
+              static_cast<FwAssertArgType>(dataHashOffset + FPRIME_HASH_DIGEST_LENGTH),
               static_cast<FwAssertArgType>(bufferSize));
     const U8* const dataHashAddr = &buffAddr[dataHashOffset];
-    return Utils::HashBuffer(dataHashAddr, HASH_DIGEST_LENGTH);
+    return Utils::HashBuffer(dataHashAddr, FPRIME_HASH_DIGEST_LENGTH);
 }
 
 Utils::HashBuffer DpContainer::computeDataHash() const {
@@ -224,12 +224,12 @@ void DpContainer::setDataHash(Utils::HashBuffer hash) {
     const FwSizeType bufferSize = this->m_buffer.getSize();
     const FwSizeType dataHashOffset = this->getDataHashOffset();
     U8* const dataHashAddr = &buffAddr[dataHashOffset];
-    FW_ASSERT(dataHashOffset + HASH_DIGEST_LENGTH <= bufferSize,
-              static_cast<FwAssertArgType>(dataHashOffset + HASH_DIGEST_LENGTH),
+    FW_ASSERT(dataHashOffset + FPRIME_HASH_DIGEST_LENGTH <= bufferSize,
+              static_cast<FwAssertArgType>(dataHashOffset + FPRIME_HASH_DIGEST_LENGTH),
               static_cast<FwAssertArgType>(bufferSize));
-    ExternalSerializeBuffer serialBuffer(dataHashAddr, HASH_DIGEST_LENGTH);
+    ExternalSerializeBuffer serialBuffer(dataHashAddr, FPRIME_HASH_DIGEST_LENGTH);
     hash.resetDeser();
-    const Fw::SerializeStatus status = hash.copyRaw(serialBuffer, HASH_DIGEST_LENGTH);
+    const Fw::SerializeStatus status = hash.copyRaw(serialBuffer, FPRIME_HASH_DIGEST_LENGTH);
     FW_ASSERT(status == Fw::FW_SERIALIZE_OK, static_cast<FwAssertArgType>(status));
 }
 
