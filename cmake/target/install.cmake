@@ -62,7 +62,10 @@ function(install_add_deployment_target MODULE TARGET SOURCES DEPENDENCIES FULL_D
             COMPONENT ${MODULE}
             ${STATIC_LIBS_INSTALL_ARGS}
     )
-    install(FILES ${CMAKE_BINARY_DIR}/hashes.txt DESTINATION . COMPONENT ${MODULE})
+    # The post-build installer sets CMAKE_INSTALL_PREFIX to "/". CMake strips
+    # that trailing slash, so DESTINATION . resolves to an empty path. Install
+    # the hashes with the other deployment artifacts instead.
+    install(FILES ${CMAKE_BINARY_DIR}/hashes.txt DESTINATION ${TOOLCHAIN_NAME}/${MODULE} COMPONENT ${MODULE})
 
     # Set up installation via the fprime install wrapper, which defaults DESTDIR
     # to FPRIME_INSTALL_DEST when the user has not set DESTDIR in the environment.
